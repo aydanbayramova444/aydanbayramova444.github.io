@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aydan Bayramova</title>
+<meta name="description" content="Aydan Bayramova — IT student, hackathon team lead and builder based in Baku.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fff1f5;          /* blush page */
+    --bg-2:#ffe4ec;
+    --panel:#ffffffb8;     /* glassy cards */
+    --panel-solid:#fff;
+    --ink:#3b0f22;         /* deep rose-black */
+    --ink-2:#6e3a52;
+    --muted:#a9748b;
+    --faint:#d4a7ba;
+    --line:#f3c9d8;
+    --line-2:#ebb3c7;
+    --pink:#ff5c93;
+    --pink-2:#e23a78;
+    --pink-soft:#ffc2d6;
+    --glow:rgba(255,92,147,.18);
+    --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+    --sans:"Inter Tight",Inter,system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:90px}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--pink);color:#fff}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+  .mono{font-family:var(--mono);text-transform:uppercase;letter-spacing:.16em;font-size:.72rem;color:var(--muted)}
+
+  /* background: soft glows + faint grid */
+  .bg{position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:
+      radial-gradient(600px 420px at 85% 8%,rgba(255,150,190,.35),transparent 70%),
+      radial-gradient(520px 420px at 5% 55%,rgba(255,190,215,.45),transparent 70%),
+      radial-gradient(700px 500px at 60% 100%,rgba(240,170,255,.22),transparent 70%);
+  }
+  .bg::after{content:"";position:absolute;inset:0;
+    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:64px 64px;opacity:.35;
+    mask-image:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 75%)}
+
+  /* ===== NAV ===== */
+  header.nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(255,241,245,.72);border-bottom:1px solid var(--line)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(140deg,var(--pink),var(--pink-2));display:grid;place-items:center;color:#fff;font-weight:900;font-size:1rem;letter-spacing:-.04em;box-shadow:0 6px 18px -6px var(--pink)}
+  .brand b{display:block;font-family:var(--mono);font-size:.78rem;letter-spacing:.2em;font-weight:500}
+  .brand small{display:block;font-family:var(--mono);font-size:.6rem;letter-spacing:.2em;color:var(--muted)}
+  .pills{display:flex;gap:2px;padding:4px;border:1px solid var(--line-2);border-radius:999px;background:var(--panel)}
+  .pills a{font-family:var(--mono);font-size:.74rem;color:var(--ink-2);padding:7px 14px;border-radius:999px;transition:.25s}
+  .pills a:hover{color:var(--pink-2)}
+  .pills a.active{background:var(--ink);color:#fff}
+  .connect-btn{font-family:var(--mono);font-size:.74rem;border:1px solid var(--line-2);padding:8px 16px;border-radius:999px;background:var(--panel);transition:.25s}
+  .connect-btn:hover{background:var(--pink);border-color:var(--pink);color:#fff}
+
+  /* ===== HERO ===== */
+  .hero{min-height:calc(100vh - 70px);display:flex;flex-direction:column;justify-content:center;padding-top:60px;padding-bottom:40px;position:relative}
+  .hero .mono{margin-bottom:26px}
+  .name{font-weight:900;letter-spacing:-.045em;line-height:.88;font-size:clamp(3.4rem,11vw,8.6rem);text-transform:uppercase}
+  .name span{display:block}
+  .name .l2{padding-left:clamp(40px,8vw,110px)}
+  .name .ch{display:inline-block;opacity:0;transform:translateY(70%) rotate(10deg) scale(.9);filter:blur(10px);
+    animation:rise 1s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i) * 60ms + 200ms);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+  .name .ch.done{opacity:1;transform:none;filter:none;animation:none}
+  .name .ch.done:hover{transform:translateY(-10px) rotate(-4deg)}
+  @keyframes rise{60%{filter:blur(0)}to{opacity:1;transform:none;filter:none}}
+  .rule::before{animation:grow 1.2s 1.1s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes grow{from{width:0}}
+  .chill{display:block;margin-top:10px;font-weight:600;color:var(--pink-2)}
+  .rule{height:1px;background:var(--line-2);margin:34px 0 30px;position:relative}
+  .rule::before{content:"";position:absolute;left:0;top:-1px;width:110px;height:3px;border-radius:3px;background:var(--pink)}
+  .lede{max-width:600px;color:var(--ink-2);font-size:1.08rem}
+  .ctas{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:12px;border:1px solid var(--line-2);background:var(--panel);font-weight:500;font-size:.95rem;transition:.25s}
+  .btn:hover{transform:translateY(-2px);border-color:var(--pink)}
+  .btn.solid{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .btn.solid:hover{background:var(--pink-2);border-color:var(--pink-2)}
+  .btn svg{width:16px;height:16px}
+
+  .ticker{margin-top:56px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:14px 0;
+    mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+  .track{display:flex;gap:40px;width:max-content;animation:marquee 38s linear infinite}
+  .track span{font-family:var(--mono);font-size:.8rem;color:var(--ink-2);white-space:nowrap}
+  .track span::before{content:"✦";color:var(--pink);margin-right:14px}
+  @keyframes marquee{to{transform:translateX(-50%)}}
+  .scroll{position:absolute;left:-60px;bottom:40px;display:flex;flex-direction:column;align-items:center;gap:8px}
+  .scroll i{width:1px;height:46px;background:linear-gradient(var(--pink),transparent);animation:drip 2s ease-in-out infinite}
+  @keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+  /* ===== SECTIONS ===== */
+  section{padding:110px 0 40px}
+  .eyebrow{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .eyebrow::after{content:"";width:60px;height:1px;background:var(--line-2)}
+  h2{font-size:clamp(2.2rem,5.4vw,4rem);font-weight:800;letter-spacing:-.04em;line-height:1}
+  h2 em{font-style:normal;color:var(--pink-2)}
+  .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding-bottom:34px;margin-bottom:40px;border-bottom:1px solid var(--line)}
+
+  .card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:28px;backdrop-filter:blur(8px);transition:border-color .3s,transform .3s,box-shadow .3s;overflow:hidden}
+  .card:hover{border-color:var(--line-2);transform:translateY(-3px);box-shadow:0 22px 50px -26px var(--pink)}
+  .card::before{content:"";position:absolute;inset:0;background:radial-gradient(400px 200px at var(--mx,50%) var(--my,0%),var(--glow),transparent 70%);opacity:0;transition:.3s;pointer-events:none}
+  .card:hover::before{opacity:1}
+  .tag{display:inline-block;font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;padding:4px 10px;border-radius:999px;border:1px solid var(--line-2);color:var(--ink-2);background:var(--panel-solid)}
+  .tag.hot{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .tag.pink{background:var(--pink);color:#fff;border-color:var(--pink)}
+  .tags{display:flex;flex-wrap:wrap;gap:6px}
+
+  /* education */
+  .edu-main{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;margin-bottom:20px}
+  .edu-main h3{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;letter-spacing:-.03em;margin:14px 0 6px}
+  .sub{font-family:var(--mono);font-size:.8rem;color:var(--ink-2)}
+  .edu-main p,.card p{color:var(--ink-2);margin-top:14px;font-size:.96rem}
+  .metric{text-align:right}
+  .metric b{font-size:clamp(3rem,7vw,5.2rem);font-weight:900;letter-spacing:-.05em;line-height:1;color:var(--pink-2)}
+  .metric .mono{display:block;margin-top:6px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .topline{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}
+  .card h4{font-size:1.2rem;font-weight:600;letter-spacing:-.01em}
+  .card .sub{margin-top:6px}
+
+  /* projects */
+  .feature{display:grid;grid-template-columns:1.3fr .7fr;gap:20px;align-items:center;padding:36px}
+  .feature h3{font-size:clamp(2.4rem,5vw,3.8rem);font-weight:900;letter-spacing:-.045em;line-height:1;margin:16px 0 0}
+  .feature .hr{height:1px;background:var(--line);margin:20px 0}
+  .flow{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:.74rem;color:var(--muted);justify-content:flex-end;flex-wrap:wrap}
+  .flow .dash{width:34px;height:1px;background:var(--line-2)}
+  .flow b{color:var(--ink);font-weight:500}
+  .open{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-family:var(--mono);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
+  .open:hover{color:var(--pink-2);gap:12px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
+  .case h3{font-size:clamp(1.9rem,3.6vw,2.6rem);font-weight:900;letter-spacing:-.04em;margin:14px 0 0;line-height:1.05}
+  .dot{display:inline-flex;align-items:center;gap:10px}
+  .dot::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--pink)}
+  .ico{position:absolute;top:26px;right:26px;color:var(--muted)}
+  .ico svg{width:20px;height:20px}
+  .bars{position:absolute;right:30px;bottom:30px;display:flex;align-items:flex-end;gap:6px;opacity:.7}
+  .bars i{width:4px;border-radius:3px;background:linear-gradient(var(--pink),transparent)}
+  .ring{position:absolute;right:-60px;bottom:-90px;width:260px;height:260px;border-radius:50%;border:1px dashed var(--line-2)}
+  .more-title{font-size:1.6rem;font-weight:800;letter-spacing:-.03em;margin:60px 0 20px}
+  .mini h4{font-size:1.15rem}
+  .mini .foot{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);margin-top:18px;padding-top:14px;font-family:var(--mono);font-size:.7rem;color:var(--muted)}
+  .mini .foot a:hover{color:var(--pink-2)}
+
+  /* hackathons timeline */
+  .timeline{position:relative;padding-left:34px}
+  .timeline::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:1px;background:linear-gradient(var(--pink),var(--line-2) 30%,var(--line))}
+  .ev{position:relative;padding:4px 0 40px}
+  .ev::before{content:"";position:absolute;left:-32px;top:12px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:2px solid var(--pink)}
+  .ev .when{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .ev h3{font-size:1.3rem;font-weight:600;margin-top:12px;letter-spacing:-.01em}
+  .ev h3 span{color:var(--muted);font-weight:400}
+  .ev .loc{margin-top:4px}
+  .quote{margin-top:14px;border-left:2px solid var(--pink);background:var(--panel);padding:12px 16px;border-radius:0 12px 12px 0;font-size:.92rem;color:var(--ink)}
+  .ev ul{list-style:none;margin:14px 0 16px}
+  .ev li{position:relative;padding-left:18px;color:var(--ink-2);font-size:.95rem;margin-bottom:6px}
+  .ev li::before{content:"";position:absolute;left:2px;top:.65em;width:5px;height:5px;border-radius:50%;background:var(--faint)}
+
+  /* contact */
+  .contact{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;padding:46px;border-radius:28px;align-items:center}
+  .contact h2{font-size:clamp(2.4rem,5.4vw,4.2rem)}
+  .contact .lede{margin-top:18px}
+  .contact .tags{margin-top:22px}
+  .start{display:inline-flex;align-items:center;gap:10px;margin-top:30px;padding:14px 22px;border-radius:999px;background:var(--ink);color:#fff;font-weight:500;transition:.25s}
+  .start:hover{background:var(--pink-2);transform:translateY(-2px)}
+  .links{border:1px solid var(--line);border-radius:20px;background:var(--panel-solid);overflow:hidden}
+  .link{display:flex;align-items:center;gap:16px;padding:20px 22px;transition:.25s}
+  .link+.link{border-top:1px solid var(--line)}
+  .link:hover{background:var(--bg-2)}
+  .link .ic{width:46px;height:46px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;flex:none}
+  .link .ic svg{width:20px;height:20px}
+  .link .t{flex:1}
+  .link .t b{display:block;font-weight:500;font-size:1.02rem}
+  .link .arr{color:var(--muted);transition:.25s}
+  .link:hover .arr{color:var(--pink-2);transform:translate(3px,-3px)}
+  .contact-foot{grid-column:1/-1;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:20px}
+
+  footer{margin:80px 0 30px}
+  footer .bar{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;border:1px solid var(--line);border-radius:18px;padding:18px 22px;background:var(--panel)}
+  footer nav{display:flex;gap:18px;flex-wrap:wrap}
+  footer nav a:hover{color:var(--pink-2)}
+
+  /* reveal */
+  .rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+  .rv.in{opacity:1;transform:none}
+
+  @media (max-width:980px){
+    .pills{display:none}
+    .grid3{grid-template-columns:1fr 1fr}
+    .scroll{display:none}
+  }
+  @media (max-width:760px){
+    .edu-main,.feature,.contact,.grid2,.grid3{grid-template-columns:1fr}
+    .metric{text-align:left}
+    .flow{justify-content:flex-start}
+    .contact,.feature{padding:28px}
+    .sec-head{flex-direction:column;align-items:flex-start}
+    .brand small{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.name .ch{opacity:1;transform:none;filter:none}}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+
+<header class="nav">
+  <div class="wrap">
+    <a href="#top" class="brand"><span><b>AYDAN'S PORTFOLIO</b><small>— IT · AI · BUILDER</small></span></a>
+    <nav class="pills" id="pills">
+      <a href="#education">Education</a>
+      <a href="#projects">Projects</a>
+      <a href="#hackathons">Hackathons</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="#contact" class="connect-btn">Connect →</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="wrap hero">
+    <div class="scroll"><i></i><span class="mono" style="font-size:.6rem">Scroll</span></div>
+    <div class="mono rv">Baku · Azerbaijan · 2026</div>
+    <h1 class="name" id="name" aria-label="Aydan Bayramova"><span class="l1">Aydan</span><span class="l2">Bayramova</span></h1>
+    <div class="rule rv"></div>
+    <p class="lede rv">I turn ideas into working products — an IT student at ADNSU, IT Support intern and Java &amp; AI engineering learner. <span class="chill">Just a chill girl who improves herself day by day ✨</span></p>
+    <div class="ctas rv">
+      <a class="btn solid" href="#projects">Explore my work ↓</a>
+      <a class="btn" href="Aydan_Bayramova_CV_AZ.pdf" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>Download CV</a>
+    </div>
+    <div class="ticker rv">
+      <div class="track" id="track">
+        <span>1 of 20 from 1,500+ — PASHA Bank “AI for Good”</span>
+        <span>1 of 93 from ~3,000 — H.M. Zardabi Scholarship</span>
+        <span>7th of 20 — AzTU GameDev Game Jam</span>
+        <span>3× Hackathon Team Lead</span>
+        <span>Junior Java &amp; AI Engineer — Ingress Academy</span>
+        <span>IT Support Intern — ADNSU Digital Development</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 01 EDUCATION -->
+  <section id="education"><div class="wrap">
+    <div class="sec-head rv">
+      <div><div class="eyebrow mono">01 · Education</div><h2>Learning that <em>compounds.</em></h2></div>
+      <span class="mono">Academic path</span>
+    </div>
+
+    <div class="card edu-main rv">
+      <div>
+        <div class="topline" style="justify-content:flex-start;gap:12px"><span class="mono">Sep 2025 — Present</span><span class="tag hot">Current</span></div>
+        <h3>Azerbaijan State Oil and Industry University</h3>
+        <div class="sub">B.Sc. Information Technology — SABAH groups · English-taught</div>
+        <p>Core courses: Data Structures &amp; Algorithms, Discrete Math, Linear Algebra, Calculus 1–2, Python Programming, Operating Systems, Fundamentals of IT.</p>
+      </div>
+      <div class="metric"><b>601</b><span class="mono">Admission score</span></div>
+    </div>
+
+    <div class="grid3">
+      <div class="card rv">
+        <div class="topline"><span class="mono">Sep 2025 — 2029</span><span class="tag pink">1 of 93</span></div>
+        <h4>H.M. Zardabi Scholarship</h4>
+        <div class="sub">Support for Girls' Education</div>
+        <p>Selected on academic merit from ~3,000 applicants. Run by the Ministry of Science and Education and the Education Development Fund.</p>
+      </div>
+      <div class="card rv">
+        <div class="topline"><span class="mono">Aug 2026 — Present</span><span class="tag hot">Current</span></div>
+        <h4>Ingress Academy</h4>
+        <div class="sub">Junior Java &amp; AI Engineer</div>
+        <p>5-month backend program: Java, Spring Boot, OOP, REST APIs, JPA/Hibernate, PostgreSQL, Git, Linux, testing and deployment.</p>
+      </div>
+      <div class="card rv">
+        <div class="topline"><span class="mono">Feb 2026 — Jun 2026</span><span class="tag pink">1 of 20</span></div>
+        <h4>PASHA Bank × Div Academy</h4>
+        <div class="sub">“AI for Good” program</div>
+        <p>Chosen from 1,500+ applicants. Generative AI, Data Analytics and Marketing modules. Graduated with a first-degree certificate.</p>
+      </div>
+    </div>
+  </div></section>
+
+  <!-- 02 PROJECTS -->
+  <section id="projects"><div class="wrap">
+    <div class="sec-head rv">
+      <div><div class="eyebrow mono">02 · Projects</div><h2>Things I've <em>built.</em></h2></div>
+      <span class="mono">Code over claims</span>
+    </div>
+
+    <a class="card feature rv" href="https://github.com/aydanbayramova444/naic_youthfound_hackathon" target="_blank" rel="noopener">
+      <div>
+        <span class="mono dot">Project 01</span>
+        <div class="mono" style="margin-top:22px;color:var(--faint)">Smart mobility · AI · Hackathon</div>
+        <h3>CrossAI</h3>
+        <div class="hr"></div>
+        <p style="margin:0">An AI-powered mobility platform for cyclists, like Waze for bikes: the safest route, live danger alerts and an AI Safety Score for every road.</p>
+        <span class="open">Open on GitHub →</span>
+      </div>
+      <div class="flow"><span>Route</span><span class="dash"></span><span>Risk</span><span>→</span><b>Safety Score</b></div>
+    </a>
+
+    <div class="grid2">
+      <a class="card case rv" href="https://github.com/aydanbayramova444/Playxana_project" target="_blank" rel="noopener" style="min-height:300px">
+        <span class="mono dot">Project 02</span>
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="7" width="20" height="11" rx="4"/><path d="M7 11v3M5.5 12.5h3M16 12h.01M18 14h.01"/></svg></span>
+        <div class="mono" style="margin-top:22px;color:var(--faint)">Game dev · Unity · 48h jam</div>
+        <h3>RUSH · Playxana</h3>
+        <p style="max-width:80%">Built in 48 hours at the AzTU GameDev Bootcamp game jam. Placed 7th of 20 teams.</p>
+        <span class="open">Open on GitHub →</span>
+        <div class="bars"><i style="height:30px"></i><i style="height:52px"></i><i style="height:40px"></i><i style="height:70px"></i><i style="height:58px"></i><i style="height:86px"></i></div>
+      </a>
+      <a class="card case rv" href="https://github.com/aydanbayramova444/techconnect_ai_hackathon" target="_blank" rel="noopener" style="min-height:300px">
+        <span class="mono dot">Project 03</span>
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg></span>
+        <div class="mono" style="margin-top:22px;color:var(--faint)">HR tech · React · Node.js</div>
+        <h3>HireFlow</h3>
+        <p style="max-width:85%">An HR daily workspace: vacancies, candidates, interviews and onboarding in one dashboard. Built at TechConnect AI Hackathon.</p>
+        <span class="open">Open on GitHub →</span>
+        <div class="ring"></div>
+      </a>
+    </div>
+
+    <h3 class="more-title rv">More projects and experiments.</h3>
+    <div class="grid3">
+      <div class="card mini rv">
+        <div class="tags"><span class="tag">Data · SQL</span></div>
+        <h4 style="margin-top:14px">Support SLA Analysis</h4>
+        <p>Why are support tickets resolved late? An ETL pipeline and SQL analysis over 6,000+ tickets, with charts and recommendations.</p>
+        <div class="foot"><span>Python · SQLite · ETL</span><a href="https://github.com/aydanbayramova444/data" target="_blank" rel="noopener">Repo ↗</a></div>
+      </div>
+      <div class="card mini rv">
+        <div class="tags"><span class="tag">Web</span></div>
+        <h4 style="margin-top:14px">AzTU AI Forum</h4>
+        <p>Event website for the AzTU AI Forum.</p>
+        <div class="foot"><span>HTML · CSS</span><a href="https://github.com/aydanbayramova444/aztu_ai_forum" target="_blank" rel="noopener">Repo ↗</a></div>
+      </div>
+      <div class="card mini rv">
+        <div class="tags"><span class="tag">Game dev</span></div>
+        <h4 style="margin-top:14px">Unity Experiments</h4>
+        <p>Game development practice projects in Unity and C# from the bootcamp workshops.</p>
+        <div class="foot"><span>Unity · C#</span><a href="https://github.com/aydanbayramova444/GameDevelopment" target="_blank" rel="noopener">Repo ↗</a></div>
+      </div>
+    </div>
+  </div></section>
+
+  <!-- 03 HACKATHONS -->
+  <section id="hackathons"><div class="wrap">
+    <div class="sec-head rv">
+      <div><div class="eyebrow mono">03 · Hackathon Experience</div><h2>Built fast, <em>learned faster.</em></h2></div>
+      <span class="mono">7 events · 3× team lead</span>
+    </div>
+
+    <div class="timeline">
+      <div class="ev rv">
+        <div class="when"><span class="mono">Oct — Nov 2026</span><span class="tag pink">7th of 20</span></div>
+        <h3>Team Playxana <span>· AzTU 2026 GameDev Bootcamp</span></h3>
+        <div class="mono loc">Xsolla · IDDA · AzTU · IGDA Azerbaijan</div>
+        <div class="quote">20 workshops in game design, development and art, followed by a 48-hour game jam at the AzTU Incubation Center.</div>
+        <ul><li>Built “RUSH” in Unity with the team and finished 7th among 20 teams.</li></ul>
+        <div class="tags"><span class="tag">Unity</span><span class="tag">Game Design</span><span class="tag">48h Jam</span></div>
+      </div>
+      <div class="ev rv">
+        <div class="when"><span class="mono">2026</span><span class="tag hot">Team Lead</span></div>
+        <h3>“Human-Centered Cities” Hackathon <span>· Youth Foundation × National AI Center</span></h3>
+        <div class="quote">One of 25 teams selected for the hackathon.</div>
+        <ul><li>Led a 5-person team building an AI-based solution to urban problems and pitched it to the jury.</li></ul>
+        <div class="tags"><span class="tag">AI</span><span class="tag">Smart City</span><span class="tag">Pitch</span></div>
+      </div>
+      <div class="ev rv">
+        <div class="when"><span class="mono">2026</span><span class="tag hot">Team Lead</span></div>
+        <h3>TransportTech Hackathon <span>· AYNA × IDDA</span></h3>
+        <ul><li>Led a 4-person team to the second stage.</li><li>Completed data analytics tasks on real AYNA and IDDA datasets.</li></ul>
+        <div class="tags"><span class="tag">Data Analytics</span><span class="tag">Transport</span></div>
+      </div>
+      <div class="ev rv">
+        <div class="when"><span class="mono">TechConnect Week '26</span><span class="tag hot">Team Lead</span></div>
+        <h3>TechConnect AI Hackathon <span>· Alas Academy</span></h3>
+        <ul><li>Led the team that built HireFlow, an HR daily workspace, applying AI and product thinking.</li></ul>
+        <div class="tags"><span class="tag">AI</span><span class="tag">React</span><span class="tag">HR Tech</span></div>
+      </div>
+      <div class="ev rv">
+        <div class="when"><span class="mono">2026</span><span class="tag">Builder</span></div>
+        <h3>NAIC × Youth Foundation Hackathon <span>· CrossAI</span></h3>
+        <ul><li>Built CrossAI, a safe-route and live danger alert platform for cyclists.</li></ul>
+        <div class="tags"><span class="tag">AI</span><span class="tag">Mobility</span></div>
+      </div>
+      <div class="ev rv">
+        <div class="when"><span class="mono">2026</span><span class="tag">Participant</span></div>
+        <h3>Replit Hackathon <span>· Baku 2026</span></h3>
+        <ul><li>Prototyped an idea end to end with AI-assisted development.</li></ul>
+      </div>
+      <div class="ev rv" style="padding-bottom:0">
+        <div class="when"><span class="mono">2026</span><span class="tag">Selected</span></div>
+        <h3>Robotics &amp; Mechatronics Career Bootcamp <span>· ADNSU IMechE</span></h3>
+        <ul><li>5 sessions on robotics, mechatronics and applied AI.</li></ul>
+      </div>
+    </div>
+  </div></section>
+
+  <!-- 04 CONTACT -->
+  <section id="contact"><div class="wrap">
+    <div class="card contact rv">
+      <div>
+        <div class="eyebrow mono">04 · Contact</div>
+        <h2>Let's build something <em>lovely.</em></h2>
+        <p class="lede">Open to internships, hackathon teams and collaborations in IT, AI and software development.</p>
+        <div class="tags"><span class="tag">Internships</span><span class="tag">Hackathon teams</span><span class="tag">AI projects</span><span class="tag">Collaboration</span></div>
+        <a class="start" href="https://www.linkedin.com/in/aydan-bayramova-6b0b323b4/" target="_blank" rel="noopener">Start a conversation ↗</a>
+      </div>
+      <div class="links">
+        <a class="link" href="https://www.linkedin.com/in/aydan-bayramova-6b0b323b4/" target="_blank" rel="noopener">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></span>
+          <span class="t"><span class="mono">Fastest response</span><b>LinkedIn</b></span><span class="arr">↗</span>
+        </a>
+        <a class="link" href="https://github.com/aydanbayramova444" target="_blank" rel="noopener">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"/></svg></span>
+          <span class="t"><span class="mono">Build archive</span><b>GitHub · @aydanbayramova444</b></span><span class="arr">↗</span>
+        </a>
+        <a class="link" href="Aydan_Bayramova_CV_AZ.pdf" download>
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 12v6m0 0-3-3m3 3 3-3"/></svg></span>
+          <span class="t"><span class="mono">Full résumé</span><b>CV · Download PDF</b></span><span class="arr">↓</span>
+        </a>
+      </div>
+      <div class="contact-foot"><span class="mono">Idea → Team → Build → Pitch</span><span class="mono">Based in Baku · Open to the world</span></div>
+    </div>
+  </div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="bar">
+    <span class="mono">A.B · Baku, Azerbaijan</span>
+    <span class="mono" id="clock"></span>
+    <nav class="mono"><a href="#education">Education</a><a href="#projects">Projects</a><a href="#hackathons">Hackathons</a><a href="#contact">Contact</a></nav>
+    <span class="mono">© 2026 Aydan Bayramova</span>
+  </div>
+</div></footer>
+
+<script>
+  // animated name: split into letters, stagger in, pink gradient on surname
+  (()=>{
+    let i=0; const mix=(a,b,t)=>a.map((v,k)=>Math.round(v+(b[k]-v)*t));
+    const c1=[226,58,120], c2=[255,155,192];
+    document.querySelectorAll('#name > span').forEach(line=>{
+      const txt=line.textContent; line.textContent=''; line.setAttribute('aria-hidden','true');
+      [...txt].forEach((ch,k)=>{
+        const s=document.createElement('span'); s.className='ch'; s.textContent=ch; s.style.setProperty('--i',i++);
+        if(line.classList.contains('l2')) s.style.color='rgb('+mix(c1,c2,k/(txt.length-1)).join(',')+')';
+        s.addEventListener('animationend',()=>s.classList.add('done'),{once:true});
+        line.appendChild(s);
+      });
+    });
+  })();
+
+  // duplicate ticker for seamless loop
+  const tr=document.getElementById('track'); tr.innerHTML+=tr.innerHTML;
+
+  // reveal on scroll
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+  // active nav pill
+  const pills=[...document.querySelectorAll('#pills a')];
+  const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){pills.forEach(p=>p.classList.toggle('active',p.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});
+  document.querySelectorAll('section[id]').forEach(s=>spy.observe(s));
+
+  // card glow follows mouse
+  document.querySelectorAll('.card').forEach(c=>c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}));
+
+  // live Baku time
+  const clk=document.getElementById('clock');
+  const tick=()=>{clk.textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Baku',weekday:'short',day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'}).format(new Date())+' GMT+4'};
+  tick(); setInterval(tick,1000);
+</script>
+</body>
+</html>
